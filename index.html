@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Urbano</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img class="logo" src="imagens/logo.png" alt="Estilo Urbano">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="#releases-section" class="nav-link">Lançamentos</a></li>
+                    <li class="nav-item"><a href="#featured-section" class="nav-link">Coleções</a></li>
+                    <li class="nav-item"><a href="#products-section" class="nav-link">Outros</a></li>
+                    <li class="nav-item"><a href="#footer" class="nav-link">Contato</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar" class="search-input" id="search-input">
+                    </div>
+                    <button class="icon-btn" id="favorites-btn">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="favorites-count">0</span>
+                    </button>
+                    <button class="icon-btn" id="cart-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Novo Conjunto de Verão</h1>
+            <p>O mais novo Conjunto de Verão do cantor Magic Briyan Johnson acaba de chegar, trazendo estilo, leveza e a energia vibrante da estação. Prepare-se para viver o melhor do verão com essa nova coleção exclusiva!</p>
+            <a href="#releases-section" class="btn-primary">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <!-- Lançamentos Section -->
+    <section id="releases-section" class="releases-section">
+        <div class="container">
+            <h2 class="section-title">Lançamento Conjunto briyan Johnson</h2>
+            <div class="products-grid" id="releases-grid">
+                <!-- Lançamentos will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Principais Section -->
+    <section id="featured-section" class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Coleções</h2>
+            <div class="collections-grid" id="featured-grid">
+                <!-- Coleções will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Outros Section -->
+    <section id="products-section" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Relacionados</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Todos os produtos will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Modal -->
+    <div class="modal" id="search-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resultados da Pesquisa</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="search-results">
+                <!-- Search results will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal" id="favorites-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Meus Favoritos</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="favorites-list">
+                <!-- Favorites will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Meu Carrinho</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total: R$ <span id="cart-total">0.00</span></span>
+                </div>
+                <button class="btn-primary" id="checkout-btn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Finalizar Compra</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Endereço</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card">Número do Cartão</label>
+                            <input type="text" id="card" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="back-to-cart">Voltar ao Carrinho</button>
+                <button class="btn-primary" id="confirm-purchase">Confirmar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Compra Realizada com Sucesso!</h3>
+            <p>Obrigado por sua compra. Você receberá um e-mail com os detalhes do pedido.</p>
+            <button class="btn-primary" id="close-success">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Estilo Urbano</h4>
+                    <ul>
+                        <li><a href="#">Encontrar uma loja</a></li>
+                        <li><a href="#">Seja um Membro</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ajuda</h4>
+                    <ul>
+                        <li><a href="#">Status do pedido</a></li>
+                        <li><a href="#">Entrega e Frete</a></li>
+                        <li><a href="#">Devoluções</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sobre Nós</h4>
+                    <ul>
+                        <li><a href="#">Notícias</a></li>
+                        <li><a href="#">Trabalhe conosco</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Estilo Urbano. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="colecoes/colecao.js"></script>
+</body>
+</html>
